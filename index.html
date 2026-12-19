@@ -1,6 +1,11 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#c8231b">
 <title>Reisekarte China 2027</title>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#f5f2ec;font:16px system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#18181b}
@@ -16,7 +21,7 @@ button:disabled{opacity:.6}label{display:flex;gap:8px;align-items:center;margin-
 <label><input type="checkbox" id="rm" checked> Auf diesem Gerät merken</label>
 <button id="go">Öffnen</button><div class="bar"><i id="pb"></i></div><div class="err" id="er"></div></form>
 <script>
-const CFG={"salt": "4dO5OK4yWmp3DWy+sKw4Pg==", "iv": "uQgXkEDQd2fFEk3M", "iter": 150000, "parts": ["daten1.txt", "daten2.txt", "daten3.txt", "daten4.txt"], "v": "w4EUCkDD"};
+const CFG={"salt": "ENMZLqTC0sV/BUmmw2rJVA==", "iv": "Poyik4PdmgilfmiR", "iter": 150000, "parts": ["daten1.txt", "daten2.txt", "daten3.txt"], "v": "d6baBmJO"};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let CT=null;
 async function load(){if(CT)return CT;let s="";for(let k=0;k<CFG.parts.length;k++){const r=await fetch(CFG.parts[k]+"?v="+CFG.v);if(!r.ok)throw new Error("Datei fehlt");s+=await r.text();document.getElementById("pb").style.width=Math.round((k+1)/CFG.parts.length*70)+"%"}CT=b64(s);return CT}
