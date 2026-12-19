@@ -39,45 +39,55 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0}
 #mapwrap{position:sticky;top:var(--bar,120px);height:calc(100vh - var(--bar,120px));border-left:1px solid var(--line)}
 #map{position:absolute;inset:0}
 @media(max-width:900px){.bar{position:static}main{grid-template-columns:1fr}#mapwrap{position:relative;top:0;height:58vh;order:-1;border-left:0;border-bottom:1px solid var(--line)}}
+
+.side .slbl{display:block;margin:16px 10px 2px;padding-top:12px;border-top:1px solid #ffffff26;font:700 11px Inter,sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#ffffffa0}
+.side a.et{display:flex;align-items:center;gap:9px;margin-top:8px}
+.side a.et span{display:flex;flex-direction:column;line-height:1.2}
+.side a.et small{font-weight:400;font-size:12px;opacity:.75}
+.side .eb{flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font:800 13px Inter,sans-serif;font-style:normal;color:#fff}
+.side .eb.qy{background:var(--qy)}.side .eb.szhk{background:var(--sz)}.side .eb.hn{background:var(--hn)}
+.side a.et.on .eb{box-shadow:0 0 0 2px #fff}
+.side .srow{display:flex;flex-wrap:nowrap;gap:3px;padding:4px 0 4px 18px}.side .srow a.chip{padding:3px 7px;font-size:12px!important;margin:0;border:1px solid #ffffff40;border-radius:999px;font-size:12.5px}
+@media(max-width:900px){.side .srow{flex-wrap:nowrap;padding:0;gap:4px}}
+@media(max-width:900px){.side .slbl{display:none}.side a.et small{display:none}.side .eb{width:20px;height:20px;font-size:11px}}
+.etlg{background:#fff;border-radius:10px;box-shadow:0 2px 10px #0003;padding:8px 10px;font:13px Inter,sans-serif;display:flex;flex-direction:column;gap:4px;min-width:190px}.etlg b{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#666}.etlg a{display:flex;align-items:center;gap:8px;color:#18181b;text-decoration:none;padding:4px 4px;border-radius:6px}.etlg a:hover{background:#f2efe9}.etlg i{flex:none;width:22px;height:22px;border-radius:50%;color:#fff;font:800 12px Inter,sans-serif;font-style:normal;display:grid;place-items:center}.etlg span{display:flex;flex-direction:column;font-weight:600;line-height:1.2}.etlg small{font-weight:400;color:#666;font-size:11.5px}
+@media(max-width:900px){.etlg{min-width:0;font-size:12px}.etlg small{display:none}}
 </style>
+
 </head>
 <body>
 <div class="shell">
 <nav class="side" id="side" aria-label="Seitennavigation">
 <div class="sbrand">Reisekarte<br><span>China April 2027</span></div>
 <a href="#oben" data-sec="start">Übersicht &amp; Reiseplan</a>
-<a href="#oben" data-et="qy">Etappe 1: Qingyuan</a>
-<a href="#oben" class="sub" data-et="qy" data-er="Gz">Guangzhou</a>
-<a href="#tour94" class="sub">🚶 Stadtwanderung Qingyuan</a>
-<a href="#oben" data-et="szhk">Etappe 2: Shenzhen, HK &amp; Macau</a>
-<a href="#oben" class="sub" data-et="szhk" data-er="sz">Shenzhen</a>
-<a href="#oben" class="sub" data-et="szhk" data-er="hk">Hongkong</a>
-<a href="#oben" class="sub" data-et="szhk" data-er="mo">Macau</a>
+<span class="slbl">Etappen</span>
+<a href="#oben" class="et" data-et="qy"><i class="eb qy">1</i><span>Qingyuan<small>12.–17.04.</small></span></a>
+<a href="#tour94" class="sub">🚶 Stadtwanderung</a>
+<a href="#oben" class="et" data-et="szhk"><i class="eb szhk">2</i><span>Shenzhen · HK · Macau<small>17.–24.04.</small></span></a>
 <a href="#tour62" class="sub">🚶 Stadtwanderung Shenzhen</a>
 <a href="#tour63" class="sub">🚶 Stadtwanderung Hongkong</a>
 <a href="#tour114" class="sub">🚶 Stadtwanderung Macau</a>
-<a href="#oben" data-et="hn">Etappe 3: Hainan</a>
-<a href="#oben" class="sub" data-et="hn" data-er="Sanya">Sanya-Gegend</a>
-<a href="#tour76" class="sub">🚶 Stadtwanderung Sanya</a>
+<a href="#oben" class="et" data-et="hn"><i class="eb hn">3</i><span>Sanya<small>24.–29.04.</small></span></a>
+<a href="#tour76" class="sub">🚶 Stadtwanderung</a>
+<span class="slbl">Gemeinsam</span>
 <a href="#oben" data-favnav="1">★ Unsere Favoriten</a>
-<a href="#vorschlaege" class="sub">＋ Vorschläge der Mitreisenden</a>
-<a href="#touren" data-sec="touren">Alle Stadtwanderungen</a>
-<a href="#reisezeit" data-sec="reisezeit">Reisezeit</a>
-<a href="#klima" class="sub" data-sec="klima">Klima &amp; Wetter</a>
+<a href="#vorschlaege">＋ Vorschläge</a>
+<span class="slbl">Reiseinfos</span>
+<a href="#reisezeit" data-sec="reisezeit">Reisezeit &amp; Klima</a>
 <a href="#feiertage" class="sub" data-sec="feiertage">Feiertage</a>
 <a href="#events" class="sub" data-sec="events">Messen &amp; Events</a>
 <a href="#tipps" data-sec="tipps">Praktische Hinweise</a>
-<div class="sver">Version 5.1<br>19.12.2026</div>
+<div class="sver">Version 5.2<br>19.12.2026</div>
 </nav>
 <div class="content">
 <header id="oben"><div class="row"><div><h1>Qingyuan, Shenzhen, Hongkong, Macau &amp; Hainan – Reisekarte April 2027</h1>
 <p>114 Ziele in drei Etappen: Öffnungstage und -zeiten im April 2027, Anreise ab Qingyuan-Zentrum, Shenzhen-Futian bzw. Sanya-Stadt, meist mit Fotos. Mit Tipps aus chinesischen Quellen dazu, wo die Einheimischen hingehen.</p></div>
-<span class="ver">Version 5.1 · Stand 19.12.2026</span></div></header>
+<span class="ver">Version 5.2 · Stand 19.12.2026</span></div></header>
 
 
 <section class="band front" id="start">
 <h2>Reiseplan 12.04.–29.04.2027</h2>
-<p class="lead">Drei Etappen mit eigener Karte: Qingyuan in den Bergen Nord-Guangdongs, Shenzhen mit Ausflügen nach Hongkong und Macau und zum Schluss Hainan. Ein Klick auf eine Etappe – in der Liste, auf der Karte oder unten – öffnet ihre Ziele mit eigener Karte.</p>
+<p class="lead">Drei Etappen mit eigener Karte: Qingyuan in den Bergen Nord-Guangdongs, Shenzhen mit Ausflügen nach Hongkong und Macau und zum Schluss Sanya auf Hainan. Ein Klick auf eine Etappe – in der Liste, auf der Karte oder unten – öffnet ihre Ziele mit eigener Karte.</p>
 <div class="fgrid">
 <ol class="plan">
 <li class="tr"><span class="pd">Mo 12.04.</span><b>Anreise</b>Flug Prag → Peking → Guangzhou, weiter nach Qingyuan (Guangqing-Intercity ab Flughafen-Nord ca. 30 Min.; Taxi ca. 1 Std.)</li>
@@ -85,7 +95,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0}
 <li class="tr"><span class="pd">Sa 17.04.</span><b>Transfer</b>Schnellzug Qingyuan → Shenzhen-Nord, ca. 1¾ Std. mit Umstieg, ca. 110 Yuan</li>
 <li class="et-szhk" data-goet="szhk"><span class="pd">17.–24.04.</span><b>Etappe 2 · Shenzhen, Hongkong &amp; Macau</b>Technik, Märkte, Messen und Stadtteile Shenzhens, dazu Tagesausflüge nach Hongkong und Macau</li>
 <li class="tr"><span class="pd">Sa 24.04.</span><b>Transfer</b>Flug Shenzhen → Sanya, ca. 1½ Std.</li>
-<li class="et-hn" data-goet="hn"><span class="pd">24.–29.04.</span><b>Etappe 3 · Hainan</b>Strände, Regenwald, Bergwanderungen und die Stadt Sanya</li>
+<li class="et-hn" data-goet="hn"><span class="pd">24.–29.04.</span><b>Etappe 3 · Sanya</b>Strände, Regenwald, Bergwanderungen und die Stadt Sanya</li>
 <li class="tr"><span class="pd">Do 29.04.</span><b>Rückflug</b>Sanya → Peking → Prag</li>
 </ol>
 <div class="omapw"><div id="omap" class="omap" role="region" aria-label="Gesamtkarte"></div></div>
@@ -93,7 +103,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0}
 <div class="etcards">
 <a href="#oben" class="etc et-qy" data-goet="qy"><img data-img="Gulongxia waterfall.jpg" alt=""><div><b>Etappe 1 · Qingyuan</b><span class="dt2">12.–17.04.2027 · 5 Nächte</span><p>Gulong-Schlucht mit Glasbrücke, Feilai-Tempel am Fluss, Radtour durch den Yingxi Peak Forest, Bootsfahrt in den Karsthöhlen und Teeplantagen von Yingde.</p><span class="cnt" data-cnt="qy"></span></div></a>
 <a href="#oben" class="etc et-szhk" data-goet="szhk"><img data-imgn="1" alt=""><div><b>Etappe 2 · Shenzhen, Hongkong &amp; Macau</b><span class="dt2">17.–24.04.2027 · 7 Nächte</span><p>Elektronikmärkte in Huaqiangbei, Hightech-Viertel, Hakka-Burgen und Strände – dazu Ausflüge nach Hongkong und Macau, jeweils mit Stadtwanderung.</p><span class="cnt" data-cnt="szhk"></span></div></a>
-<a href="#oben" class="etc et-hn" data-goet="hn"><img data-imgn="24" alt=""><div><b>Etappe 3 · Hainan</b><span class="dt2">24.–29.04.2027 · 5 Nächte</span><p>Yalong Bay, Regenwald von Yanoda, Berge im Hinterland und Abende am Fluss von Sanya – beste Badezeit im Jahr.</p><span class="cnt" data-cnt="hn"></span></div></a>
+<a href="#oben" class="etc et-hn" data-goet="hn"><img data-imgn="24" alt=""><div><b>Etappe 3 · Sanya</b><span class="dt2">24.–29.04.2027 · 5 Nächte</span><p>Yalong Bay, Regenwald von Yanoda, Berge im Hinterland und Abende am Fluss von Sanya – beste Badezeit im Jahr.</p><span class="cnt" data-cnt="hn"></span></div></a>
 </div>
 </section>
 <div class="stage" id="etappen">
@@ -184,7 +194,7 @@ ol.stops{margin:0;padding-left:20px}ol.stops li{margin:1px 0}
 .pop img{width:100%;height:110px;object-fit:cover;border-radius:6px;margin-bottom:6px}
 .pop a.go{display:inline-block;margin-top:6px;font-weight:600;color:var(--sea);cursor:pointer}
 .shell{display:grid;grid-template-columns:200px minmax(0,1fr)}
-.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:#1d1d1f;color:#fff;padding:16px 10px;display:flex;flex-direction:column;gap:2px;z-index:1200}
+.side{position:sticky;top:0;height:100vh;overflow-y:auto;background:#3a3d42;color:#fff;padding:16px 10px;display:flex;flex-direction:column;gap:2px;z-index:1200}
 .sbrand{font:800 17px/1.15 Archivo,Inter,sans-serif;padding:4px 10px 14px;border-bottom:1px solid #ffffff22;margin-bottom:8px}
 .sbrand span{font:500 12.5px Inter,sans-serif;opacity:.7}
 .side a{display:block;color:#fff;text-decoration:none;padding:8px 10px;border-radius:8px;font-weight:600;font-size:14.5px;margin-top:6px}
@@ -295,9 +305,9 @@ ol.stops{margin:0;padding-left:20px}ol.stops li{margin:1px 0}
 <section class="band" id="reisezeit"><h2>Reisezeit, Klima &amp; Events</h2>
 <p class="lead">Stand 19.12.2026 – Feiertage laut chinesischer Regierung und Hongkonger Regierung, Messetermine laut Veranstaltern. Kurz vor der Reise noch einmal prüfen.</p>
 <div class="reco"><b class="big">Reise: Mo 12.04. bis Do 29.04.2027</b>Qingyuan – Shenzhen mit Hongkong – Sanya, genau zwischen Qingming und Mai-Feiertag.</div>
-<ul class="tips"><li><b class="n">115</b><span><span class="dt">Mo 12.04. – Sa 17.04.2027</span><br><span class="tt">Etappe 1: Qingyuan</span>Ankunft über Peking in Guangzhou, weiter nach Qingyuan. Fünf Nächte als Standquartier, Ausflüge nach Yingde (Teeberge, Karst) und Lianzhou/Liannan (Höhlenfluss, Yao-Dorf). Lianzhou liegt gut 2 Std. nördlich – dafür besser eine Nacht dort einplanen oder sehr früh starten.</span></li><li><b class="n">116</b><span><span class="dt">Sa 17.04. – Sa 24.04.2027</span><br><span class="tt">Etappe 2: Shenzhen, Hongkong &amp; Macau</span>Ausflugstage am besten unter der Woche, z. B. Di 20.04. für die Stadtwanderung in Hongkong (63) und Do 22.04. für Macau (114). Für Macau eine Übernachtung einplanen oder früh mit der Fähre ab Shekou starten. Am Wochenende kommen viele Hongkonger zum Einkaufen und Essen nach Shenzhen („北上“) – dann sind Malls, Restaurants und Grenzübergänge deutlich voller.</span></li><li><b class="n">117</b><span><span class="dt">Sa 24.04. – Do 29.04.2027</span><br><span class="tt">Etappe 3: Hainan</span>Flug Shenzhen → Sanya ca. 1,5 Std. Die Tage bis 29.04. liegen kurz vor dem Ansturm zum Mai-Feiertag – Rückflug rechtzeitig buchen, die Flüge ab 29.04. füllen sich früh.</span></li></ul>
+<ul class="tips"><li><b class="n">115</b><span><span class="dt">Mo 12.04. – Sa 17.04.2027</span><br><span class="tt">Etappe 1: Qingyuan</span>Ankunft über Peking in Guangzhou, weiter nach Qingyuan. Fünf Nächte als Standquartier, Ausflüge nach Yingde (Teeberge, Karst) und Lianzhou/Liannan (Höhlenfluss, Yao-Dorf). Lianzhou liegt gut 2 Std. nördlich – dafür besser eine Nacht dort einplanen oder sehr früh starten.</span></li><li><b class="n">116</b><span><span class="dt">Sa 17.04. – Sa 24.04.2027</span><br><span class="tt">Etappe 2: Shenzhen, Hongkong &amp; Macau</span>Ausflugstage am besten unter der Woche, z. B. Di 20.04. für die Stadtwanderung in Hongkong (63) und Do 22.04. für Macau (114). Für Macau eine Übernachtung einplanen oder früh mit der Fähre ab Shekou starten. Am Wochenende kommen viele Hongkonger zum Einkaufen und Essen nach Shenzhen („北上“) – dann sind Malls, Restaurants und Grenzübergänge deutlich voller.</span></li><li><b class="n">117</b><span><span class="dt">Sa 24.04. – Do 29.04.2027</span><br><span class="tt">Etappe 3: Sanya</span>Flug Shenzhen → Sanya ca. 1,5 Std. Die Tage bis 29.04. liegen kurz vor dem Ansturm zum Mai-Feiertag – Rückflug rechtzeitig buchen, die Flüge ab 29.04. füllen sich früh.</span></li></ul>
 <h3 class="sh" id="klima">Klima &amp; Wetter im April</h3>
-<div style="overflow-x:auto"><table class="kt kt3"><thead><tr><th></th><th>Etappe 1 · Qingyuan<br><small>12.–17.04.</small></th><th>Etappe 2 · Shenzhen, Hongkong &amp; Macau<br><small>17.–24.04.</small></th><th>Etappe 3 · Sanya / Hainan<br><small>24.–29.04.</small></th></tr></thead><tbody><tr><th><span class="n">118</span>Tag</th><td>ca. 26 °C, schwül</td><td>ca. 25–27 °C, Spitzen bis 32 °C</td><td>ca. 30–31 °C</td></tr><tr><th><span class="n">119</span>Nacht</th><td>ca. 19–20 °C, in den Bergen (Lianzhou, Yingde) kühler</td><td>ca. 20–21 °C</td><td>ca. 23–24 °C</td></tr><tr><th><span class="n">120</span>Wasser</th><td>Baden nur in Pools; Rafting-Wasser kühl</td><td>ca. 23–24 °C (Dameisha, Hongkong-Strände)</td><td>ca. 26–27 °C – beste Badezeit</td></tr><tr><th><span class="n">121</span>Regen</th><td>eine der regenreichsten Gegenden Guangdongs: ca. 250 mm, häufige Schauer und Gewitter</td><td>ca. 150–180 mm, 10–12 Regentage, kurze heftige Gewitter, meist nachmittags</td><td>wenig, ca. 3–5 Regentage, keine Taifune</td></tr><tr><th><span class="n">122</span>Luftfeuchte</th><td>oft über 85 %, Nebel in Schluchten und Teebergen</td><td>oft über 80 %, Anfang April „回南天“ (feuchte Wände)</td><td>ca. 75–80 %, durch Seewind erträglich</td></tr><tr><th><span class="n">123</span>Sonne / UV</th><td>oft bedeckt, UV trotzdem hoch</td><td>oft diesig, UV hoch</td><td>UV sehr hoch (10+), Mittagssonne meiden</td></tr></tbody></table></div><p class="lead" style="margin-top:6px">Langjährige Mittelwerte für April (gerundet). In Qingyuan beginnt die „Drachenboot-Regenzeit“ (龙舟水) schon im April: Schluchten, Wasserfälle und Rafting sind dann eindrucksvoll, Bergwege aber rutschig.</p>
+<div style="overflow-x:auto"><table class="kt kt3"><thead><tr><th></th><th>Etappe 1 · Qingyuan<br><small>12.–17.04.</small></th><th>Etappe 2 · Shenzhen, Hongkong &amp; Macau<br><small>17.–24.04.</small></th><th>Etappe 3 · Sanya<br><small>24.–29.04.</small></th></tr></thead><tbody><tr><th><span class="n">118</span>Tag</th><td>ca. 26 °C, schwül</td><td>ca. 25–27 °C, Spitzen bis 32 °C</td><td>ca. 30–31 °C</td></tr><tr><th><span class="n">119</span>Nacht</th><td>ca. 19–20 °C, in den Bergen (Lianzhou, Yingde) kühler</td><td>ca. 20–21 °C</td><td>ca. 23–24 °C</td></tr><tr><th><span class="n">120</span>Wasser</th><td>Baden nur in Pools; Rafting-Wasser kühl</td><td>ca. 23–24 °C (Dameisha, Hongkong-Strände)</td><td>ca. 26–27 °C – beste Badezeit</td></tr><tr><th><span class="n">121</span>Regen</th><td>eine der regenreichsten Gegenden Guangdongs: ca. 250 mm, häufige Schauer und Gewitter</td><td>ca. 150–180 mm, 10–12 Regentage, kurze heftige Gewitter, meist nachmittags</td><td>wenig, ca. 3–5 Regentage, keine Taifune</td></tr><tr><th><span class="n">122</span>Luftfeuchte</th><td>oft über 85 %, Nebel in Schluchten und Teebergen</td><td>oft über 80 %, Anfang April „回南天“ (feuchte Wände)</td><td>ca. 75–80 %, durch Seewind erträglich</td></tr><tr><th><span class="n">123</span>Sonne / UV</th><td>oft bedeckt, UV trotzdem hoch</td><td>oft diesig, UV hoch</td><td>UV sehr hoch (10+), Mittagssonne meiden</td></tr></tbody></table></div><p class="lead" style="margin-top:6px">Langjährige Mittelwerte für April (gerundet). In Qingyuan beginnt die „Drachenboot-Regenzeit“ (龙舟水) schon im April: Schluchten, Wasserfälle und Rafting sind dann eindrucksvoll, Bergwege aber rutschig.</p>
 <ul class="tips"><li><b class="n">124</b><span><span class="tt">Wetter-Apps wie die Einheimischen</span>Etappe 1 und 2 (Festland): App „中国天气“ oder der WeChat-Kanal der Stadt (z. B. „清远天气“, „深圳天气“). Hongkong: App „MyObservatory“, Macau: App „SMG“ des Wetterdienstes. Etappe 3: „三亚天气“. Alle melden Gewitter und Starkregen stundengenau.</span></li><li><b class="n">125</b><span><span class="tt">Warnstufen beachten</span>Festland: Blau – Gelb – Orange – Rot. Bei Orange und Rot schließen Schluchten, Glasbrücken, Rafting und Bergparks (in Qingyuan z. B. Gulong und Huangteng, in Shenzhen Wutongshan). Hongkong und Macau: gelbes, rotes und schwarzes Regensignal – bei Schwarz drinnen bleiben, Fähren können ausfallen.</span></li><li><b class="n">126</b><span><span class="tt">Kleidung</span>Leichte, schnell trocknende Kleidung, Regenjacke, feste rutschfeste Schuhe für Schluchten und Teeberge, Wechselkleidung für Rafting, Badeschuhe für Sanya. Eine dünne Jacke für Züge, Metro und Malls – die Klimaanlagen stehen oft auf 20–22 °C.</span></li><li><b class="n">127</b><span><span class="tt">Sonnenschutz in Sanya</span>Sonnencreme LSF 50, Hut und Sonnenbrille. Einheimische baden mit UV-Jacke und „Facekini“; beides gibt es günstig an jedem Strand.</span></li></ul>
 <h3 class="sh" id="feiertage">Feiertage rund um die Reise</h3>
 <ul class="tips"><li><b class="n">128</b><span><span class="dt">03.04. – 05.04.2027</span><br><span class="tt">Qingming – Totengedenktag (清明节)</span>Festland frei vom 03. bis 05.04., Hongkong am 05.04. Liegt vor eurer Anreise – Züge und Straßen sind ab 12.04. wieder normal.</span></li><li><b class="n">129</b><span><span class="dt">Fr 09.04.2027</span><br><span class="tt">„三月三“ – Fest der Zhuang, Yao, Li und Miao</span>Großes Fest in Lianshan (Nachbarkreis von Liannan) und auf Hainan mit Liedern, Tänzen und Volksküche. Fällt drei Tage vor eure Anreise.</span></li><li><b class="n">130</b><span><span class="dt">Do 29.04.2027</span><br><span class="tt">Tin Hau – Geburtstag der Meeresgöttin (天后诞)</span>Großes Fest der Fischer in Hongkong und Shekou – an eurem Rückreisetag, daher nicht mehr zu erleben.</span></li><li><b class="n">131</b><span><span class="dt">01.05. – 05.05.2027</span><br><span class="tt">Mai-Feiertag (劳动节)</span>Festland frei vom 01. bis 05.05. Ihr seid dann schon zurück – aber Rückflug und Inlandsflüge ab Ende April früh buchen.</span></li></ul>
@@ -328,7 +338,7 @@ ol.stops{margin:0;padding-left:20px}ol.stops li{margin:1px 0}
 </form></dialog>
 <div class="pickhint" id="pickHint">Klicke auf die Karte an die Stelle des neuen Ziels. <button type="button" id="pickCancel">Abbrechen</button></div>
 <div class="toast" id="toast" role="status"></div>
-<footer>Reisekarte Qingyuan · Shenzhen · Hongkong · Macau · Hainan – Version 5.1 vom 19.12.2026</footer>
+<footer>Reisekarte Qingyuan · Shenzhen · Hongkong · Macau · Hainan – Version 5.2 vom 19.12.2026</footer>
 </div></div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -505,7 +515,7 @@ regMap(map);
 const lg=L.control({position:"bottomright"});lg.onAdd=()=>{const d=L.DomUtil.create("div","legend");d.innerHTML=`<button type="button" class="lgt">Legende ▾</button><div class="lgb">${Object.entries(IC).map(([k,v])=>`<span><i class="li">${v}</i>${k==="Sehenswürdigkeit"?"Sehenswert":k==="Kurios"?"Kurios & Lost Places":k}</span>`).join("")}<span><i class="sw qy"></i>Qingyuan</span><span><i class="sw sz"></i>Shenzhen</span><span><i class="sw hk"></i>Hongkong</span><span><i class="sw mo"></i>Macau</span><span><i class="sw hn"></i>Hainan</span><span><i class="st" style="position:static;display:inline-block;width:16px;height:16px;font-size:11px;line-height:14px;margin-right:5px;vertical-align:-3px">★</i>Top 5</span><span><i style="display:inline-block;width:18px;border-top:4px solid #c62828;margin-right:5px;vertical-align:3px"></i>Stadtwanderung</span></div>`;L.DomEvent.disableClickPropagation(d);d.querySelector(".lgt").onclick=()=>d.classList.toggle("zu");if(window.matchMedia("(max-width:900px)").matches)d.classList.add("zu");return d};lg.addTo(map);map.on("popupopen",()=>document.querySelector(".legend")?.classList.add("zu"));
 HUB.forEach(t=>L.marker([t[2],t[3]],{icon:L.divIcon({className:"",html:`<div class="tpin">${t[0]}</div>`,iconSize:[22,22],iconAnchor:[11,11]}),title:t[1]}).bindPopup(t[1]).addTo(map));
 // Filter-Chips
-const ET={qy:{n:"Etappe 1 · Qingyuan",d:"12.–17.04.",v:[[23.05,112.15],[25.05,113.45]],sub:[["Alle","alle Ziele"],["Gz","nur Guangzhou"]]},szhk:{n:"Etappe 2 · Shenzhen, Hongkong & Macau",d:"17.–24.04.",v:[[22.1,113.5],[22.82,114.6]],sub:[["Alle","alle Ziele"],["sz","nur Shenzhen"],["hk","nur Hongkong"],["mo","nur Macau"]]},hn:{n:"Etappe 3 · Hainan",d:"24.–29.04.",v:[[18.15,109.15],[20.1,111.05]],sub:[["Alle","alle Ziele"],["Sanya","nur Sanya-Gegend"]]},all:{n:"Alle Ziele",d:"",v:[[18.1,108.9],[25.1,114.7]],sub:[]}};
+const ET={qy:{n:"Etappe 1 · Qingyuan",d:"12.–17.04.",v:[[23.05,112.15],[25.05,113.45]],sub:[["Alle","alle Ziele"],["Gz","nur Guangzhou"]]},szhk:{n:"Etappe 2 · Shenzhen, Hongkong & Macau",d:"17.–24.04.",v:[[22.1,113.5],[22.82,114.6]],sub:[["Alle","alle Ziele"],["sz","nur Shenzhen"],["hk","nur Hongkong"],["mo","nur Macau"]]},hn:{n:"Etappe 3 · Sanya",d:"24.–29.04.",v:[[18.15,109.15],[20.1,111.05]],sub:[["Alle","alle Ziele"],["Sanya","nur Sanya-Gegend"]]},all:{n:"Alle Ziele",d:"",v:[[18.1,108.9],[25.1,114.7]],sub:[]}};
 const SUBV={QyStadt:[[23.66,112.97],[23.76,113.12]],Gz:[[23.08,113.22],[23.14,113.37]],sz:[[22.45,113.85],[22.8,114.6]],hk:[[22.2,113.85],[22.35,114.26]],mo:[[22.105,113.52],[22.215,113.6]],Sanya:[[18.18,109.2],[18.48,109.78]]};
 const stageOf=r=>r==="sz"||r==="hk"||r==="mo"?"szhk":r;
 const inStage=r=>st.e==="all"||stageOf(r)===st.e;
@@ -621,15 +631,18 @@ if(ok){document.getElementById("plDlg").close();toast("Danke! Das Ziel steht jet
 mrRender();mrLoad(true);setInterval(()=>{if(MR.ok&&!document.hidden&&!document.querySelector(".cmf textarea:focus"))mrLoad(true)},60000);
 
 // Übersicht: Gesamtkarte, Etappen-Karten-Links
-const om=L.map("omap",{scrollWheelZoom:false,zoomControl:true,attributionControl:true});
+const om=L.map("omap",{scrollWheelZoom:true,zoomControl:true,attributionControl:true});om.fitBounds([[17.9,108.4],[25.2,117.2]]);
 {let t3,e3=0,i3=0;const ut3=i=>{if(t3)om.removeLayer(t3);i3=i;e3=0;t3=L.tileLayer(TP[i][0],TP[i][1]).addTo(om);t3.on("tileerror",()=>{if(++e3>6&&i3<TP.length-1)ut3(i3+1)})};ut3(0)}
 const goStage=(e,r)=>{setStage(e,r);document.getElementById("bar").scrollIntoView({behavior:"smooth"})};window.__goStage=goStage;
 const goItem=n=>{const it=items.find(x=>x.n==n);if(!it)return;setStage(stageOf(it.r));setTimeout(()=>{showInList(n);showOnMap(n)},350)};
 items.forEach(a=>L.circleMarker([a.lat,a.lon],{radius:5,color:"#fff",weight:1.5,fillColor:RC[a.r],fillOpacity:1}).bindTooltip(a.n+". "+a.t.replace(/&amp;/g,"&"),{direction:"top"}).on("click",()=>goItem(a.n)).addTo(om));
 [["✈",23.3863,113.3023,"Ankunft 12.04. (Flughafen Guangzhou)"],["✈",22.6404,113.8031,"Abflug nach Sanya 24.04."],["✈",18.3052,109.4125,"Rückflug 29.04. (Sanya → Peking → Prag)"]].forEach(t=>L.marker([t[1],t[2]],{icon:L.divIcon({className:"",html:`<div class="tpin">${t[0]}</div>`,iconSize:[22,22],iconAnchor:[11,11]})}).bindTooltip(t[3]).addTo(om));
-[["qy",23.75,110.55,"Etappe 1 · Qingyuan<br>12.–17.04."],["szhk",21.35,115.55,"Etappe 2 · Shenzhen, HK &amp; Macau<br>17.–24.04."],["hn",19.0,112.75,"Etappe 3 · Hainan<br>24.–29.04."]].forEach(t=>L.marker([t[1],t[2]],{icon:L.divIcon({className:"stglbl et-"+t[0],html:`<span>${t[3]}</span>`,iconSize:[0,0]}),keyboard:false}).on("click",()=>goStage(t[0])).addTo(om));
+const hull=pts=>{pts=pts.slice().sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const p of pts){while(lo.length>=2&&cr(lo[lo.length-2],lo[lo.length-1],p)<=0)lo.pop();lo.push(p)}for(const p of pts.slice().reverse()){while(up.length>=2&&cr(up[up.length-2],up[up.length-1],p)<=0)up.pop();up.push(p)}return lo.slice(0,-1).concat(up.slice(0,-1))};
+const ETC={qy:"#c05f00",szhk:"#c62828",hn:"#0b7a5c"},ETN={qy:["1","Qingyuan","12.–17.04."],szhk:["2","Shenzhen · Hongkong · Macau","17.–24.04."],hn:["3","Sanya","24.–29.04."]};
+const etPoly={};Object.keys(ETC).forEach(k=>{const pts=[];items.filter(a=>stageOf(a.r)===k).forEach(a=>{for(let t=0;t<16;t++){const w=t*Math.PI/8;pts.push([a.lat+0.09*Math.sin(w),a.lon+0.1*Math.cos(w)])}});etPoly[k]=L.polygon(hull(pts),{color:ETC[k],weight:2,opacity:.7,fillColor:ETC[k],fillOpacity:.13,smoothFactor:1}).bindTooltip("Etappe "+ETN[k][0]+" · "+ETN[k][1]+" ("+ETN[k][2]+")",{sticky:true}).on("click",()=>goStage(k)).addTo(om);etPoly[k].bringToBack()});
+const etLg=L.control({position:"topright"});etLg.onAdd=()=>{const d=L.DomUtil.create("div","etlg");d.innerHTML="<b>Etappen</b>"+Object.keys(ETC).map(k=>`<a href="#oben" data-goet2="${k}"><i style="background:${ETC[k]}">${ETN[k][0]}</i><span>${ETN[k][1]}<small>${ETN[k][2]}</small></span></a>`).join("");L.DomEvent.disableClickPropagation(d);L.DomEvent.disableScrollPropagation(d);d.querySelectorAll("a").forEach(a=>{a.onclick=e=>{e.preventDefault();goStage(a.dataset.goet2)};a.onmouseenter=()=>etPoly[a.dataset.goet2].setStyle({fillOpacity:.3});a.onmouseleave=()=>etPoly[a.dataset.goet2].setStyle({fillOpacity:.13})});return d};etLg.addTo(om);
 L.control.scale({imperial:false,maxWidth:160}).addTo(om);
-om.fitBounds([[18.0,108.5],[25.2,116.6]]);setTimeout(()=>om.invalidateSize(),400);
+om.fitBounds([[17.9,108.4],[25.2,117.2]]);setTimeout(()=>om.invalidateSize(),400);
 document.querySelectorAll("[data-goet]").forEach(el=>el.addEventListener("click",ev=>{ev.preventDefault();goStage(el.dataset.goet)}));
 document.querySelectorAll("[data-cnt]").forEach(el=>{const k=el.dataset.cnt;el.textContent=items.filter(a=>stageOf(a.r)===k).length+" Ziele · Karte öffnen ›"});
 document.querySelectorAll(".etc img").forEach(im=>{const f=im.dataset.img||(items.find(a=>a.n==im.dataset.imgn)||{i:[]}).i[0];if(f)im.src=url(f)});
