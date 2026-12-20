@@ -21,7 +21,7 @@ button:disabled{opacity:.6}label{display:flex;gap:8px;align-items:center;margin-
 <label><input type="checkbox" id="rm" checked> Auf diesem Gerät merken</label>
 <button id="go">Öffnen</button><div class="bar"><i id="pb"></i></div><div class="err" id="er"></div></form>
 <script>
-const CFG={"salt": "MSWyrIpw/8UXnn5rwSOutw==", "iv": "hrwpriVS94OXKBIB", "iter": 150000, "parts": ["daten1.txt", "daten2.txt", "daten3.txt", "daten4.txt"], "v": "qZeFwZAH"};
+const CFG={"salt": "1bTdic+hCkr9gI/rjYsCjg==", "iv": "UnsciNN1Lo9t92Bb", "iter": 150000, "parts": ["daten1.txt", "daten2.txt", "daten3.txt", "daten4.txt"], "v": "7Y56PIms"};
 const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 let CT=null;
 async function load(){if(CT)return CT;let s="";for(let k=0;k<CFG.parts.length;k++){const r=await fetch(CFG.parts[k]+"?v="+CFG.v);if(!r.ok)throw new Error("Datei fehlt");s+=await r.text();document.getElementById("pb").style.width=Math.round((k+1)/CFG.parts.length*70)+"%"}CT=b64(s);return CT}
